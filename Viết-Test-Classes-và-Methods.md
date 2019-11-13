@@ -4,7 +4,7 @@
 
 ## File/New/Project...
 
-https://cdn1.imggmi.com/uploads/2019/11/12/de42ceb4fac66357e1a31b0d2243edfd-full.png
+![](https://cdn1.imggmi.com/uploads/2019/11/12/de42ceb4fac66357e1a31b0d2243edfd-full.png)
 
 Sau khi khởi tạo project, chúng ta sẽ có 2 thư mục tương ứng với Test và UITest
 
@@ -36,4 +36,17 @@ https://cdn1.imggmi.com/uploads/2019/11/12/090d9b829be65b9fdd6fa27282b0d8ac-full
 
 ## Cấu trúc một class Test
 
+Một class test có cấu trúc như sau:
 
+https://cdn1.imggmi.com/uploads/2019/11/13/3cb24e534370877c54f93652a4445aa1-full.png
+
+Class mà chúng ta viết sẽ là subclass của XCTestCase. 
+Chúng ta override lại 2 hàm:
+
+### func setUp()
+
+Trong function này chúng ta sẽ khởi tạo những object, biến mà chúng ta sẽ sử dụng để test. Nó sẽ chạy trước khi các function test được chạy.
+
+### func tearDown()
+
+Function này sẽ chạy khi mỗi hàm test được chạy xong. Và trước khi chạy hàm tiếp theo, Các biến và các object sẽ set về nil để đảm bảo như trạng thái ban đầu.
