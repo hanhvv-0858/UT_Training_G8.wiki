@@ -56,3 +56,11 @@ Trong một hàm test sẽ chia ra các phần:
 Hành động
 //equal:
 Kết quả mong muốn. Cụ thể hàm ở trên, chúng ta dùng XCTAssert để so sánh kết quả đầu ra.
+
+# Lưu ý:
+Trước khi viết khởi tạo các đối tượng chúng ta phải import các module vào class test, nếu không xcode sẽ báo lỗi.
+
+![3.9](https://github.com/hanhvv-0858/UT_Training_G8/blob/master/image/3.9.png)
+
+Hầu hết các mudule có trong app sẽ được thêm khi chúng ta ### @testable import MyiOSApp
+Tuy nhiên một số trường hợp cần dùng đến những module nằm ngoài phạm vi app. Khi đó chúng ta chỉ cần import trực tiếp tên của module đó là được.
