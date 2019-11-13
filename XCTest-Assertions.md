@@ -67,14 +67,14 @@ Ví dụ:
 func testAssertEqual() {
     let a = 1
     let b = 1
-    XCTAssertEqual(a, b, "a != b is wrong")
+    XCTAssertEqual(a, b, "a == b is wrong")
 }
 ```
 ```
 func testAssertNotEqual() {
     let a = 1
     let b = 2
-    XCTAssertNotEqual(a, b, "a == b is wrong")
+    XCTAssertNotEqual(a, b, "a != b is wrong")
 }
 ```
 
@@ -91,10 +91,10 @@ Dùng để so sánh 2 giá trị để xác định 1 giá trị lớn hơn ho�
 Ví dụ:
 ```
 func testComparableAssert() {
-    XCTAssertGreaterThan(2, 1, "2 < 1 is wrong")
+    XCTAssertGreaterThan(2, 1, "2 <= 1 is wrong")
     XCTAssertGreaterThanOrEqual(2, 1, "2 < 1 is wrong")
     XCTAssertLessThanOrEqual(1, 2, "1 > 2 is wrong")
-    XCTAssertLessThan(1, 2, "1 > 2 is wrong")
+    XCTAssertLessThan(1, 2, "1 >= 2 is wrong")
 }
 ```
 
