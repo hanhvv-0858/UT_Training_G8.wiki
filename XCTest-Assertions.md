@@ -125,4 +125,7 @@ func testExceptionAssert() {
 ```
 
 ## 6. Failing Unconditionally
+Tạo ra một failure ngay lập tức và vô điều kiện.
+Ví dụ:
+
 
