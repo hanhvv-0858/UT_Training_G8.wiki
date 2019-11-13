@@ -128,4 +128,4 @@ func testExceptionAssert() {
 Tạo ra một failure ngay lập tức và vô điều kiện.
 Ví dụ:
 
-
+![](file:///Users/maithigiang/Desktop/Screen%20Shot%202019-11-13%20at%2010.06.14.png)
