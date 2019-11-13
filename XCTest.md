@@ -10,6 +10,6 @@ https://developer.apple.com/videos/play/wwdc2019/413/
   * Cấu trúc Test Class 
   * Viết Test Methods
 4. XCTest Assertions (Giang) (13/11)
-5. Chạy Tests và xem kết quả (13/11)
-6. Debugging Tests (13/11)
-7. Code Coverage (13/11)
+5. Chạy Tests và xem kết quả (Tuấn) (17/11)
+6. Debugging Tests (Tuấn) (17/11)
+7. Code Coverage (Tuấn) (17/11)
