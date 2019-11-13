@@ -104,7 +104,7 @@ Kiểm tra xem hàm có ném 1 exception (hoặc không) không. Gồm các hàm
 |Assertion|Description|
 | --- | --- |
 |XCTAssertThrowsError(expression, message, errorHandler: (Error) -> Void)| nếu expression ném 1 ngoại lệ (exception) thì test pass, ngược lại test fail. Nếu muốn check xem lỗi được ném thì sử dụng tham số errorHandler| 
-|XCTAssertNoThrow(expression, message)||
+|XCTAssertNoThrow(expression, message)|nếu expression không ném 1 ngoại lên thì test pass, nếu ném 1 ngoại lệ thị test fail và raise message.|
 
 Ví dụ:
 ```
