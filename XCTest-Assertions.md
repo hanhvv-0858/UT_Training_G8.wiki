@@ -98,13 +98,31 @@ func testComparableAssert() {
 }
 ```
 
-## 5. Error Assertions
- Gồm các hàm sau:
+## 5. NSException Assertions
+Kiểm tra xem hàm có ném 1 exception (hoặc không) không. Gồm các hàm sau:
 
 |Assertion|Description|
 | --- | --- |
-|XCTAssertThrowsError(expression, message, errorHandler: (Error) -> Void)|| 
+|XCTAssertThrowsError(expression, message, errorHandler: (Error) -> Void)| nếu expression ném 1 ngoại lệ (exception) thì test pass, ngược lại test fail. Nếu muốn check xem lỗi được ném thì sử dụng tham số errorHandler| 
 |XCTAssertNoThrow(expression, message)||
 
-6. Failing Unconditionally
+Ví dụ:
+```
+enum ErrorType: Error {
+    case someExpectedError
+    case someUnexpectedError
+}
+
+func functionThatThrows() throws {
+    throw ErrorType.someExpectedError
+}
+    
+func testExceptionAssert() {
+    XCTAssertThrowsError(try functionThatThrows(), "Not thow exception") { (error) in
+        XCTAssertEqual(error as? ErrorType, ErrorType.someExpectedError)
+    }
+}
+```
+
+## 6. Failing Unconditionally
 
