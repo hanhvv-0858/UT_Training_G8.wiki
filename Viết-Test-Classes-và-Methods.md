@@ -45,3 +45,14 @@ Function này sẽ chạy khi mỗi hàm test được chạy xong. Và trước
 
 # Viết test Method
 
+Apple không quy định về convention khi viết function test, tuy nhiên để dễ hiểu thì chúng ta nên viết theo dạng
+
+![3.8](https://github.com/hanhvv-0858/UT_Training_G8/blob/master/image/3.8.png)
+
+tên hàm = test + tên object/hành động muốn test + kết quả mong muốn.
+
+Trong một hàm test sẽ chia ra các phần:
+//act:
+Hành động
+//equal:
+Kết quả mong muốn. Cụ thể hàm ở trên, chúng ta dùng XCTAssert để so sánh kết quả đầu ra.
