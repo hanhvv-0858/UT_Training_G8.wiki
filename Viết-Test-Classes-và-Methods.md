@@ -59,7 +59,7 @@ Kết quả mong muốn. Cụ thể hàm ở trên, chúng ta dùng XCTAssert đ
 
 Hoặc chúng ta cũng có thể viết theo các dạng khác, tuỳ biến để hợp lí trong các trường hợp
 
-
+![3.10](https://github.com/hanhvv-0858/UT_Training_G8/blob/master/image/3.10.png)
 
 # Lưu ý:
 Trước khi viết khởi tạo các đối tượng chúng ta phải import các module vào class test, nếu không xcode sẽ báo lỗi.
