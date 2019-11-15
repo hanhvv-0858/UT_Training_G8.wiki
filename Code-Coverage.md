@@ -14,6 +14,27 @@ Code coverage giúp bạn trả lời 2 câu hỏi:
 
 Bằng những thông số thể hiện trên tab coverage, chúng ta sẽ có thể nắm được những thông tin trên.
 
+Cụ thể ở đây, chúng ta đã test xong function increase() đã được viết ở AppDelegate:
+
+![7.4](https://github.com/hanhvv-0858/UT_Training_G8/blob/master/image/7.4.png)
+
+Tại test class:
+
+![3.8](https://github.com/hanhvv-0858/UT_Training_G8/blob/master/image/3.8.png)
+
+Sau khi đã bật Code Coverage, chúng ta có thể kiểm tra độ phủ của test như sau:
+Tại navigator, nhấn chọn item cuối cùng, bên dưới ta sẽ thấy dòng chữ code coverage.
+
 ![7.3](https://github.com/hanhvv-0858/UT_Training_G8/blob/master/image/7.3.png)
+
+Hình ảnh trên thể hiện rằng, hàm increase() tại Class Appdelegate đã đượt test 100%, nhưng chỉ 44% của tổng class này đã được test.
+
+Để show code coverage, ta bấm vào góc phải, chọn show code coverage:
+
+![7.5](https://github.com/hanhvv-0858/UT_Training_G8/blob/master/image/7.5.png)
+
+Những dòng chữ được highlight màu đỏ thể hiện rằng khi bạn chạy hàm test, những dòng đó đã được chạy qua và ngược lại.
+
+![7.6](https://github.com/hanhvv-0858/UT_Training_G8/blob/master/image/7.6.png)
 
 Đối với những dự án nhỏ, việc quản lí test có thể tự thực hiện thủ công, nhưng đối với các dự án lớn, chúng ta nên dùng công cụ test coverage để có thể quản lí test 1 cách tốt nhất.
