@@ -29,11 +29,11 @@ Tại navigator, nhấn chọn item cuối cùng, bên dưới ta sẽ thấy d�
 
 Hình ảnh trên thể hiện rằng, hàm increase() tại Class Appdelegate đã đượt test 100%, nhưng chỉ 44% của tổng class này đã được test.
 
-Để show code coverage, ta bấm vào góc phải, chọn show code coverage:
+Để show code coverage, Tại Class AppDelegate ta bấm vào góc phải, chọn show code coverage:
 
 ![7.5](https://github.com/hanhvv-0858/UT_Training_G8/blob/master/image/7.5.png)
 
-Những dòng chữ được highlight màu đỏ thể hiện rằng khi bạn chạy hàm test, những dòng đó đã được chạy qua và ngược lại.
+Những dòng chữ được highlight màu xanh thể hiện rằng khi bạn chạy hàm test, những dòng đó đã được chạy qua và ngược lại dòng màu đỏ chưa được test.
 
 ![7.6](https://github.com/hanhvv-0858/UT_Training_G8/blob/master/image/7.6.png)
 
