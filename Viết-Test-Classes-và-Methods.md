@@ -66,5 +66,5 @@ Trước khi viết khởi tạo các đối tượng chúng ta phải import c�
 
 ![3.9](https://github.com/hanhvv-0858/UT_Training_G8/blob/master/image/3.9.png)
 
-Hầu hết các mudule có trong app sẽ được thêm khi chúng ta viết @testable import MyiOSApp
+Hầu hết các module có trong app sẽ được thêm khi chúng ta viết @testable import MyiOSApp
 Tuy nhiên một số trường hợp cần dùng đến những module nằm ngoài phạm vi app. Khi đó chúng ta chỉ cần import trực tiếp tên của module đó là được.
