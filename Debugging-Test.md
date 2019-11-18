@@ -1,4 +1,4 @@
-Việc đặt debug trong khi code là vô cùng hữu hiệu để giúp chúng ta có tìm tìm ra lỗi hoặc kiểm tra tính đúng đẵn của hàm. Tương tự với hàm test, chúng ta cũng có thể đặt debug để kiểm tra các thành phần bên trong.
+Việc đặt debug trong khi code là vô cùng hữu hiệu để giúp chúng ta có tìm tìm ra lỗi hoặc kiểm tra tính đúng đắn của hàm. Tương tự với hàm test, chúng ta cũng có thể đặt debug để kiểm tra các thành phần bên trong.
 
 Xcode cung cấp 1 cách đặt debug đối với những trường hợp test fail khá hữu hiệu. Để thêm debug với trường hợp test fail chúng ta làm như hình:
 
