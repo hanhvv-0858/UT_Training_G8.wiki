@@ -11,7 +11,7 @@
   * [**Advance**](https://github.com/hanhvv-0858/UT_Training_G8/wiki/Advance)
     * [**Test Double**]()
     * [**Test Asynchronous Operations**]()
-    * [**Performance Tests**]()
+    * [**Performance Tests**](https://github.com/hanhvv-0858/UT_Training_G8/wiki/Performance-Test)
     * [**Test Model**]()
     * [**Test API**]()
     * [**Test ViewModel**]()
