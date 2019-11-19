@@ -9,7 +9,7 @@
     * [**Debugging Test**](https://github.com/hanhvv-0858/UT_Training_G8/wiki/Debugging-Test)
     * [**Code Coverage**](https://github.com/hanhvv-0858/UT_Training_G8/wiki/Code-Coverage)
   * [**Advance**](https://github.com/hanhvv-0858/UT_Training_G8/wiki/Advance)
-    * [**Test Double**]()
+    * [**Test Double**](https://github.com/hanhvv-0858/UT_Training_G8/wiki/Test-Double)
     * [**Test Asynchronous Operations**]()
     * [**Performance Tests**](https://github.com/hanhvv-0858/UT_Training_G8/wiki/Performance-Test)
     * [**Test Model**]()
