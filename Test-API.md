@@ -15,6 +15,7 @@ Mockingjay là  lib  thư viện cho phép control response của network reques
 ## 1. Cài đặt Mockingjay.
 Để hiểu rõ cách dùng Mockingjay như thế nào thì đầu tiên các bạn hãy tải project này xuống tại đây
 Các bạn mở podfile và thêm đoạn code sau vào:
+
 `target 'Rainstorm' do`
   `# Comment the next line if you don't want to use dynamic frameworks`
   `use_frameworks!`
