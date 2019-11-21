@@ -13,7 +13,7 @@ Test networking  cần tập trung các vấn đề sau:
 Mockingjay là  lib  thư viện cho phép control response của network request. Nghĩa là thay vì nó request đến url A thông qua network để trả về response từ server thì nó trả về response bằng cách sử dụng file B ở phía local.
 
 ## 1. Cài đặt Mockingjay.
-Để hiểu rõ cách dùng Mockingjay như thế nào thì đầu tiên các bạn hãy tải project này xuống [tại đây](https://github.com/dunglh-1464/FirstMockingjayExample)
+Để hiểu rõ cách dùng Mockingjay như thế nào thì đầu tiên các bạn hãy tải project này xuống [tại đây].(https://github.com/dunglh-1464/FirstMockingjayExample)
 Các bạn mở podfile và thêm đoạn code sau vào:
 
 `target 'Rainstorm' do`
