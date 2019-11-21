@@ -35,22 +35,22 @@ Sau đó run pod install.
 
 Mở file RootViewModelTests.swift và tại method seup(). Nếu chúng ta tiếp tục dùng 1 instance của class MockNetworkService thì việc dùng Mockingjay không có mấy tác dụng. Chúng ta khởi tạo NetworkManager với 1 instance RootViewModel class truyền vào.Các bạn sửa lại đoạn code như sau:
 
-`override func setUp() {
-    super.setUp()
+`override func setUp() {`
+    `super.setUp()`
 
-    // Initialize Mock Network Service
-    networkService = MockNetworkService()
+    `// Initialize Mock Network Service`
+    `networkService = MockNetworkService()`
 
-    // Configure Mock Network Service
-    networkService.data = loadStub(name: "darksky", extension: "json")
+    `// Configure Mock Network Service`
+    `networkService.data = loadStub(name: "darksky", extension: "json")`
 
-    // Initialize Mock Location Service
-    locationService = MockLocationService()
+    `// Initialize Mock Location Service`
+    `locationService = MockLocationService()`
 
-    // Initialize Root View Model
-    viewModel = RootViewModel(networkService: NetworkManager(), locationService: locationService)
-}
-`
+    `// Initialize Root View Model`
+    `viewModel = RootViewModel(networkService: NetworkManager(), locationService: locationService)`
+`}`
+
 
 Chúng ta run lại class RootViewModelTests.swift sẽ thấy một số case unit test bị fail. Bây giờ hãy tìm hiểu  cách mà Mockingjay  làm việc để các test case đều pass nhé .
 
