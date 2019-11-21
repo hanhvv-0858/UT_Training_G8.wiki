@@ -14,7 +14,7 @@ Là một phương pháp hỗ trợ từ Apple. Nó giúp chúng ta xử lí m�
     }
 `}`
 
-Xét ví dụ trên, test sẽ success ngay cả khi XCTAssert chưa được gọi. Hay closure chưa chạy xong, mà hàm test đã chay xong rồi.
+Xét ví dụ trên, test sẽ success ngay cả khi XCTAssert chưa được gọi. Hay closure chưa chạy xong, mà hàm test đã chạy xong rồi.
 
 Vậy để hàm chạy lần lượt cả closure, chúng ta áp dụng Expectations như sau:
 
