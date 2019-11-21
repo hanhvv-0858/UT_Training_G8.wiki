@@ -34,6 +34,7 @@ Sau đó run pod install.
 ## 2. Tách các test suite
 
 Mở file RootViewModelTests.swift và tại method seup(). Nếu chúng ta tiếp tục dùng 1 instance của class MockNetworkService thì việc dùng Mockingjay không có mấy tác dụng. Chúng ta khởi tạo NetworkManager với 1 instance RootViewModel class truyền vào.Các bạn sửa lại đoạn code như sau:
+
 `override func setUp() {
     super.setUp()
 
