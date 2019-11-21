@@ -81,6 +81,7 @@ Một builder sẽ xây dựng các câu trả lời cho các yêu cầu phù h�
         `stub(everything, json(data))`
 
 Mockingjay sẽ chặn mọi yêu cầu mà ứng dụng sử dụng URLSession để thực hiện request lên server. Các Response trả về được stub bằng data lấy từ file json ở local. Nếu Pass thì request Dark Sky API đã được mock bằng Mockingjay.
+
 **Test case 2**: testRefresh_FailedToFetchWeatherData_RequestFailed bị fail.: Với input đầu vào Request failed, output ko get được data. Mockingjay có thể fake response một cách thật đơn giản. Đầu tiên chúng ta sẽ tạo một instance NSError và đĩnh nghĩa response trả về bị fail.
 
 `func testRefresh_FailedToFetchWeatherData_RequestFailed() {`
@@ -94,6 +95,33 @@ Các bạn thử chạy lại test case trên : ok test case -> pass
 
 Tương tự,  **test case 3**: testRefresh_FailedToFetchWeatherData_InvalidResponse: Với Input đầu vào là data response không hợp lệ, output là ko get đươc data:
 
+`func testRefresh_FailedToFetchWeatherData_InvalidResponse() {
+//        // Load Stub
+        let body = ["some":"data"]  //  data response không hợp lệ,
+
+        // Define Stub
+        stub(everything, json(body)) // truyền data response không hợp lệ
+        vào func stub
+        
+        // Define Expectation
+        let expectation = XCTestExpectation(description: "Fetch Weather Data")`
+
+Thực hiện run lại test case -> test case pass
+
+Với **Test case 4**: testRefresh_FailedToFetchWeatherData_NoErrorNoResponse: Input đầu vào trả về response success nhưng không có bất kỳ dữ liệu nào:
+
+`
+func testRefresh_FailedToFetchWeatherData_NoErrorNoResponse() {
+         Define Stub
+        stub(everything) { (request) -> (Response) in
+            // Create HTTP URL Response
+            let response = HTTPURLResponse(url: request.url!, statusCode: 200, httpVersion: nil, headerFields: nil)! // với response trả về succes có  status code 200
+
+            return .success(response, .noContent) // không trả về bất kỳ dữ liệu nào
+        }
+`
+
+Tại func stub() với closure là một request ở tham số thứ 2 và trả về 1 response với statusCode = 200 nhưng ko có data trả về. Thực hiện run lại test case -> test case pass
 
 
 
