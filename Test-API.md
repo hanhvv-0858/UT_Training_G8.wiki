@@ -36,8 +36,8 @@ Sau đó run pod install.
 Mở file RootViewModelTests.swift và tại method seup(). Nếu chúng ta tiếp tục dùng 1 instance của class MockNetworkService thì việc dùng Mockingjay không có mấy tác dụng. Chúng ta khởi tạo NetworkManager với 1 instance RootViewModel class truyền vào.Các bạn sửa lại đoạn code như sau:
 
 `override func setUp() {
-    super.setUp()
 
+    super.setUp()
     // Initialize Mock Network Service
     networkService = MockNetworkService()
 
@@ -60,7 +60,7 @@ Chúng ta run lại class RootViewModelTests.swift sẽ thấy một số case u
 ## 3. Mocking Network Requests
 Mockingjay có nhiều tính năng và có nhiều tuỳ chọn để mock network request.
 
-**Test case 1:** testRefresh_Success bị fail do app fetch data với location latitude: 0.0 và longitude: 0.0.
+**Test case 1:** **testRefresh_Success** bị fail do app fetch data với location latitude: 0.0 và longitude: 0.0.
 Mockingjay làm cho việc mock request Dark Sky Api rất dễ dàng. Chúng ta sẽ thêm import Mockingjay vào trong file RootViewModelTests. Trong Test case: testRefresh_Success, chúng ta thực hiện get data từ file json.
 
 `
@@ -69,22 +69,18 @@ func testRefresh_Success() {
         let data = loadStub(name: "darksky", extension: "json")
 `
 
-Sau đó chúng ta gọi stub() function.Nó bao gồm 2 tham số:
-* Tham số đầu là 1 matcher. (Một matcher định nghĩa một request có thể mock).
-* Tham số thứ 2 là một builder. (Data lấy từ json).
-Một matcher thường hay để value là “**everything**” để mock mọi request mà ứng dụng thực hiện.
-Một builder sẽ xây dựng các câu trả lời cho các yêu cầu phù hợp. Các bạn hiểu câu trên như thế này: Nếu một request API thiếu parameter thì sẽ trả về mã lỗi được server quy định , Nếu request đầy đủ parameter thì sẽ get được data thành công.
+Sau đó chúng ta gọi  function **stub(_ matcher: @escaping Matcher, _ builder: @escaping Builder)** .Nó bao gồm 2 tham số:
+* Tham số đầu là 1 matcher. (Một matcher định nghĩa một request có thể mock).Value thường là **everything** để mock mọi request mà ứng dụng thực hiện.
+* Tham số thứ 2 là một builder. (Data lấy từ json).Một builder sẽ xây dựng các câu trả lời cho các yêu cầu phù hợp. Các bạn hiểu câu trên như thế này: Nếu một request API thiếu parameter thì sẽ trả về mã lỗi được server quy định , Nếu request đầy đủ parameter thì sẽ get được data thành công.
 
 
-`func testRefresh_Success() {`
-        `// Load Stub`
-        `let data = loadStub(name: "darksky", extension: "json")`
-        `// Define Stub`
-        `stub(everything, json(data))`
+`func testRefresh_Success() {
+        // Load Stub
+        let data = loadStub(name: "darksky", extension: "json")`
 
 Mockingjay sẽ chặn mọi yêu cầu mà ứng dụng sử dụng URLSession để thực hiện request lên server. Các Response trả về được stub bằng data lấy từ file json ở local. Nếu Pass thì request Dark Sky API đã được mock bằng Mockingjay.
 
-**Test case 2**: testRefresh_FailedToFetchWeatherData_RequestFailed bị fail.: Với input đầu vào Request failed, output ko get được data. Mockingjay có thể fake response một cách thật đơn giản. Đầu tiên chúng ta sẽ tạo một instance NSError và đĩnh nghĩa response trả về bị fail.
+**Test case 2**: **testRefresh_FailedToFetchWeatherData_RequestFailed** bị fail. Với input đầu vào Request failed, output ko get được data. Mockingjay có thể fake response một cách thật đơn giản. Đầu tiên chúng ta sẽ tạo một instance NSError và đĩnh nghĩa response trả về bị fail.
 
 `func testRefresh_FailedToFetchWeatherData_RequestFailed() {`
 `//         Create Error`
@@ -97,7 +93,8 @@ Các bạn thử chạy lại test case trên : ok test case -> pass
 
 Tương tự,  **test case 3**: testRefresh_FailedToFetchWeatherData_InvalidResponse: Với Input đầu vào là data response không hợp lệ, output là ko get đươc data:
 
-`func testRefresh_FailedToFetchWeatherData_InvalidResponse() {
+`
+func testRefresh_FailedToFetchWeatherData_InvalidResponse() {
 //        // Load Stub
         let body = ["some":"data"]  //  data response không hợp lệ,
 
@@ -106,7 +103,8 @@ Tương tự,  **test case 3**: testRefresh_FailedToFetchWeatherData_InvalidResp
         vào func stub
         
         // Define Expectation
-        let expectation = XCTestExpectation(description: "Fetch Weather Data")`
+        let expectation = XCTestExpectation(description: "Fetch Weather Data")
+`
 
 Thực hiện run lại test case -> test case pass
 
