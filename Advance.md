@@ -3,5 +3,5 @@
 3. Performance Tests (Trịnh 18/11)
 4. Test Model (Cường 25/11 9:00 AM)
 5. Test API (Dủng 21/11)
-6. Test ViewModel 
-7. Test ViewController (navigator) 
+6. Test ViewModel (Trịnh 22/11)
+7. Test ViewController (navigator - Trịnh 23/11) 
