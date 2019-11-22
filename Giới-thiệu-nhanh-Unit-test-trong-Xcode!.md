@@ -32,6 +32,7 @@ Khi cửa sổ cho các option hiện ra -> Điền thông tin cần thiết the
 #### Bước 4
 
 Sau khi thực hiện bước 3. Một thư mục mới sẽ có tên như phần option vừa điền được thêm vào trong struct của project.
+
 ![](https://images.viblo.asia/9f89d805-d82d-4855-adb5-edbbe7d9266f.png)
 
 #### Bước 5
