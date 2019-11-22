@@ -57,8 +57,11 @@ Với UseCase được tách ra như sau:
 Đầu tiên, chúng ta tạo file test, nếu chưa biết thì bạn có thể tham khảo ở [đây](https://github.com/hanhvv-0858/UT_Training_G8/wiki/Vi%E1%BA%BFt-Test-Classes-v%C3%A0-Methods). Và tiến hành khai báo như sau:
 
 `@testable import MyProject`
+
 `import XCTest`
+
 `import RxSwift`
+
 `import RxBlocking`
 
 `class ViewModelTest: XCTestCase {`
