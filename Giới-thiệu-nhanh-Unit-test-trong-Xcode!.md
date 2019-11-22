@@ -68,6 +68,7 @@ Test navigator được hiển thị ở trên hiển thị danh sách phân c�
 > Lưu ý: Test targets sẽ tạo ra test bundles được hiển thị trong test navigator.
 
 Nút Run xuất hiện ở bên phải tên test-case khi bạn giữ con trỏ trên bất kỳ mục nào trong danh sách. 
+
 ![quick run testcase](https://github.com/hanhvv-0858/UT_Training_G8/blob/master/image/1_3.png)
 
 Đây là một cách nhanh chóng để chạy tất cả các _test-case_ trong một bundle, tất cả các _test-case_ trong class hoặc bất kỳ _test-case_ riêng lẻ nào. 
