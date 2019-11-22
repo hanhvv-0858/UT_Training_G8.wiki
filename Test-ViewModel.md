@@ -137,4 +137,4 @@ Tại Class Test:
 
 function test bên trên đã kiểm tra xem data của hàm getData() trả về có bị nil hay không. Nếu nil, khi chúng ta chạy hàm sẽ fail và ngược lại.
 
-Tuỳ thuộc vào viewmodel của chúng ta có những function gì mà chúng ta có thể xây dựng các function test tại class test. 
+Tuỳ thuộc vào ViewModel của chúng ta có những function gì mà chúng ta có thể xây dựng các function test tại class test. 
