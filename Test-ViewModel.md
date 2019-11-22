@@ -1,5 +1,5 @@
-Test ViewModel là chúng ta tiến hành viết test cho phần ViewModel ở trong mô hình MVVM, có nghĩa là project của bạn phải được áp dụng mô hình MVVM. Nếu chưa từng áp dụng hoặc tìm hiểu về nó, vui lòng đọc tại
-[đây](https://viblo.asia/p/co-ban-ve-mvvm-model-view-viewmodel-pattern-Do754wdWlM6)
+Test ViewModel là chúng ta tiến hành viết test cho phần ViewModel ở trong các mô hình có chứa ViewModel như MVVM hoặc MVVC-C, ... . Điều đó có nghĩa nghĩa là project của bạn phải được áp dụng một trong các mô hình đó. Nếu chưa từng áp dụng hoặc tìm hiểu về nó, vui lòng đọc tại
+[đây](https://viblo.asia/p/co-ban-ve-mvvm-model-view-viewmodel-pattern-Do754wdWlM6) hoặc tại [đây](https://viblo.asia/p/overview-model-view-viewmodelcoordinatormvvm-c-1Je5Ej70KnL)
 
 Đây không phải là kỹ thuật hay phương pháp, mà đơn giản là chúng ta sử dụng những kỹ thuật ở các phần trước như Mock, Stub, Fake, ... để test ViewModel - phần xử lí logic chính trong app. Vì vậy mục này sẽ hướng dẫn cụ thể một ví dụ, mang các đặc điểm đặc trưng nhất của phần ViewModel để chúng ta dễ hình dung về Test ViewModel cũng như viết UnitTest nói chung.
 
