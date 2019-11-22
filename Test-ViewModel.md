@@ -119,7 +119,7 @@ Lưu ý: Nếu import các module từ pod vào, chúng ta phải chắc chắn 
 
 # Viết và chạy các function test
 
-Sau khi đã chuẩn bị đầy đủ các thành phần, chúng ta tiến hành viết các function test. Do ở viewmodel mới chỉ có hàm getData() nên chúng ta có 1 function như sau:
+Sau khi đã chuẩn bị đầy đủ các thành phần, chúng ta tiến hành viết các function test. Do ở viewmodel mới chỉ có hàm getData() nên chúng ta có function như sau:
 
 Tại Class Test:
 
@@ -135,6 +135,15 @@ Tại Class Test:
 
 ### Giải thích:
 
-function test bên trên đã kiểm tra xem data của hàm getData() trả về có bị nil hay không. Nếu nil, khi chúng ta chạy hàm sẽ fail và ngược lại.
+Function test bên trên đã kiểm tra xem data của hàm getData() trả về có bị nil hay không. Nếu nil, khi chúng ta chạy hàm sẽ fail và ngược lại.
 
-Tuỳ thuộc vào ViewModel của chúng ta có những function gì mà chúng ta có thể xây dựng các function test tại class test. 
+Hoặc thêm nữa chúng ta có thể test xem khi bắt đầu, hàm getData() có được gọi đến không, sử dụng phần MyUseCaseMock đã được viết từ trước:
+
+ `func test_loadTrigger() {`
+
+        loadTrigger.onNext(())
+        // assert
+        XCTAssert(useCase.getDataCalled)
+`    }`
+
+Bằng cách sử dụng XCTAssert và kết hợp với các kỹ thuật hỗ trợ test, chúng ta sẽ xây dựng các function test cho các function tại ViewModel.
