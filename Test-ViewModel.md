@@ -103,7 +103,7 @@ Lưu ý: Nếu import các module từ pod vào, chúng ta phải chắc chắn 
 
 Ở bên trên, chúng ta có MyUseCaseMock, sử dụng để thay thế cho MyUseCase, toàn bộ class đã được làm gọn đi như sau:
 
-`@testable import DrinkDoLink`
+`@testable import MyProject`
 `import RxSwift`
 
 `final class MyUseCaseMock: MyUseCaseType {`
