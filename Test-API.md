@@ -82,7 +82,7 @@ Func stub() function.Nó bao gồm 2 tham số:
 **Test case:** test_SearchRepo_returnErrorTimeout
 
 `func test_SearchRepo_returnErrorTimeout() {`
-        //         Arrange
+        `//         Arrange`
         var apiStatus: APIStatus?
         
         let expectation = self.expectation(description: "Error Timeout")
