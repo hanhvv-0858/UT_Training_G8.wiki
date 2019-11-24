@@ -52,6 +52,7 @@ Sau đó run pod install.
 //         Arrange
 
         var count: Int?
+
         let expectation = self.expectation(description: "searchRepo(with: keyword) with keyword not empty")
         let validateUrl =
         "https://api.github.com/search/repositories?page=0&per_page=10&q=awesome%20ios"
