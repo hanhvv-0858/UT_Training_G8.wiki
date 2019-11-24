@@ -18,19 +18,25 @@ Test networking  cần tập trung các vấn đề sau:
 Mockingjay là  lib  thư viện cho phép control response của network request. Nghĩa là thay vì nó request đến url A thông qua network để trả về response từ server thì nó trả về response bằng cách sử dụng file B ở phía local.
 
 ## 1. Cài đặt Mockingjay.
-Để hiểu rõ cách dùng Mockingjay như thế nào thì đầu tiên các bạn hãy tải project này xuống [tại đây](https://github.com/dunglh-1464/FirstMockingjayExample).
+
 Các bạn mở podfile và thêm đoạn code sau vào:
 
-`target 'Rainstorm' do`
-  `# Comment the next line if you don't want to use dynamic frameworks`
+`target 'EGBase-MVVM-C' do`
+
+ ` # Comment the next line if you don't want to use dynamic frameworks`
   `use_frameworks!`
 
-  `# Pods for Rainstorm`
+  `# Pods for EGBase-MVVM-C`
+ ` target 'EGBase-MVVM-CTests' do`
 
-  `target 'RainstormTests' do`
     `inherit! :search_paths`
-	`pod 'Mockingjay'`
-    `# Pods for testing`
+    `pod 'Mockingjay'`
+   ` # Pods for testing`
+  `end`
+
+  `target 'EGBase-MVVM-CUITests' do`
+
+    `inherit! :search_paths`
   `end`
 
 `end`
@@ -41,30 +47,36 @@ Sau đó run pod install.
 Các bạn mở file RepoServiceTest.swift trong project EGBase-MVVM-C.
 
 ## 3. Cách sử dụng lib Mockingjay.
-2.1 Request một Url và Response trả về là một json từ local.
+### 2.1 Request một Url và Response trả về là một json từ local.
 **Test case**: test_SearchRepo_Keyword_isNil
 
 `func test_SearchRepo_Keyword_isNil() {`
-`//         Arrange`
+//         Arrange
         `var count: Int?`
         `let expectation = self.expectation(description: "searchRepo(with: keyword) with keyword empty")`
         `let validateUrl =`
         `"https://api.github.com/search/repositories?page=0&per_page=10&q=awesome%20ios"`
         `let dummyData = try! loadStub(name: "Repos_10_items", extensionType: .json)`
         `stub(uri(validateUrl), jsonData(dummyData))`
-        `// Act`
+        // Act
         `let _ = RepoService.searchRepo(keyword: "awesome ios", itemPerPage: 10, page: 0) { (response) in`
             `count = response.data?.repos?.count`
             `print("data Count: \(count)")`
-            `expectation.fulfill()`
+           ` expectation.fulfill()`
         `}`
         `self.waitForExpectations(timeout: 5.0, handler: nil)`
-        `// Assert`
+        // Assert
         `XCTAssertEqual(count, 10)`
-    `}`
+    }
 
+**Giải thích:**
 
+Với test case trên chúng ta đang fake data trả về bằng cách sử dụng đoạn code : stub(uri(validateUrl), jsonData(dummyData)).
 
+Func stub() function.Nó bao gồm 2 tham số:
+
+* Tham số đầu là 1 matcher. (Một matcher định nghĩa một request có thể mock).Value thường url cụ thể như trên hoặc là **everything** để mock mọi request mà ứng dụng thực hiện.
+* Tham số thứ 2 là một builder. (Data lấy từ json).Một builder sẽ xây dựng các câu trả lời cho các yêu cầu phù hợp. Các bạn hiểu câu trên như thế này: Nếu một request API thiếu parameter thì sẽ trả về mã lỗi được server quy định , Nếu request đầy đủ parameter thì sẽ get được data thành công.
 
 
 
