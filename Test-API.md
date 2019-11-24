@@ -43,17 +43,14 @@ Các bạn mở podfile và thêm đoạn code sau vào:
 
 Sau đó run pod install.
 
-## 2. Chuẩn bị
-Các bạn mở file RepoServiceTest.swift trong project EGBase-MVVM-C.
-
-## 3. Cách sử dụng lib Mockingjay.
+## 2. Cách sử dụng lib Mockingjay.
 ### 2.1 Request một Url và Response trả về là một json từ local.
-**Test case**: test_SearchRepo_Keyword_isNil
+**Test case**: test_SearchRepo_Keyword_isNotNil
 
-`func test_SearchRepo_Keyword_isNil() {`
+`func test_SearchRepo_Keyword_isNotNil() {`
 //         Arrange
         `var count: Int?`
-        `let expectation = self.expectation(description: "searchRepo(with: keyword) with keyword empty")`
+        `let expectation = self.expectation(description: "searchRepo(with: keyword) with keyword Not empty")`
         `let validateUrl =`
         `"https://api.github.com/search/repositories?page=0&per_page=10&q=awesome%20ios"`
         `let dummyData = try! loadStub(name: "Repos_10_items", extensionType: .json)`
@@ -79,8 +76,30 @@ Func stub() function.Nó bao gồm 2 tham số:
 * Tham số thứ 2 là một builder. (Data lấy từ json).Một builder sẽ xây dựng các câu trả lời cho các yêu cầu phù hợp. Các bạn hiểu câu trên như thế này: Nếu một request API thiếu parameter thì sẽ trả về mã lỗi được server quy định , Nếu request đầy đủ parameter thì sẽ get được data thành công.
 
 
+2.2 Request một Url và Response trả về là một Error
+**Test case:** test_SearchRepo_returnErrorTimeout
 
+`func test_SearchRepo_returnErrorTimeout() {`
+        //         Arrange
+        var apiStatus: APIStatus?
+        
+        let expectation = self.expectation(description: "Error Timeout")
 
+        //         Create Error Time out        
+        let error = NSError(domain: "Lỗi Time out", code:  -1001, userInfo: nil)
+        //         Define Stub
+        stub(everything, failure(error))
+       
+        // Act
+        let _ = RepoService.searchRepo(keyword: "awesome ios", itemPerPage: 10, page: 0) { (response) in
+            
+            apiStatus = response.status
+            expectation.fulfill()
+        }
+        self.waitForExpectations(timeout: 5.0, handler: nil)
+        // Assert
+        XCTAssertEqual(apiStatus?.statusCode, HttpStatusCode.timeOut)
+   `}`
 
 ## 2. Tách các test suite
 
