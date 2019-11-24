@@ -105,8 +105,8 @@ Func stub() function.Nó bao gồm 2 tham số:
    `}`
 
 **Giải thích:**
-Đầu tiên chúng ta sẽ tạo một instance NSError với mã lỗi -1001( lỗi timeout) và định nghĩa response trả về bị fail.Test case trên test trường hợp  httpresponse trả về lỗi timeout
-
+Test case trên test trường hợp  không có phản hồi từ server và httpresponse trả về lỗi timeout.
+Đầu tiên chúng ta sẽ tạo một instance NSError với mã lỗi -1001( lỗi timeout) và định nghĩa response trả về bị fail.
 ## 2.3 Định nghĩ response bằng Mockingjay.
 **Test case:** test_SearchRepo_returnNoData
 
@@ -136,6 +136,7 @@ Func stub() function.Nó bao gồm 2 tham số:
         XCTAssertEqual(repos, nil)
     }
 **Giải thích:** 
+Test case trên test trường hợp có data từ server trả về nhưng data trả về là rỗng.
 Tại func stub() với closure là một request ở tham số thứ 2 và trả về 1 response do chúng ta tự định nghĩa với statusCode = 200 nhưng ko có data trả về.
 
 
