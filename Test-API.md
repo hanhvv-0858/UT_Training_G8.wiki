@@ -52,7 +52,7 @@ Sau đó run pod install.
 //         Arrange
 
         var count: Int?
-        let expectation = self.expectation(description: "searchRepo(with: keyword) with keyword empty")
+        let expectation = self.expectation(description: "searchRepo(with: keyword) with keyword not empty")
         let validateUrl =
         "https://api.github.com/search/repositories?page=0&per_page=10&q=awesome%20ios"
         let dummyData = try! loadStub(name: "Repos_10_items", extensionType: .json)
@@ -103,7 +103,7 @@ Func stub() function.Nó bao gồm 2 tham số:
    `}`
 
 **Giải thích:**
-Đầu tiên chúng ta sẽ tạo một instance NSError với mã lỗi -1001( lỗi timeout) và định nghĩa response trả về bị fail.
+Đầu tiên chúng ta sẽ tạo một instance NSError với mã lỗi -1001( lỗi timeout) và định nghĩa response trả về bị fail.Test case trên test trường hợp  httpresponse trả về lỗi timeout
 
 ## 2.3 Định nghĩ response bằng Mockingjay.
 **Test case:** test_SearchRepo_returnNoData
