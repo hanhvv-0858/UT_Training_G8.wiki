@@ -140,4 +140,3 @@ Test case trên test trường hợp có data từ server trả về nhưng data
 Tại func stub() với closure là một request ở tham số thứ 2 và trả về 1 response do chúng ta tự định nghĩa với statusCode = 200 nhưng ko có data trả về.
 
 
-
