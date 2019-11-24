@@ -78,7 +78,7 @@ Func stub() function.Nó bao gồm 2 tham số:
 * Tham số thứ 2 là một builder. (Data lấy từ json).Một builder sẽ xây dựng các câu trả lời cho các yêu cầu phù hợp. Các bạn hiểu câu trên như thế này: Nếu một request API thiếu parameter thì sẽ trả về mã lỗi được server quy định , Nếu request đầy đủ parameter thì sẽ get được data thành công.
 
 
-2.2 Request một Url và Response trả về là một Error
+## 2.2 Request một Url và Response trả về là một Error
 **Test case:** test_SearchRepo_returnErrorTimeout
 
 `func test_SearchRepo_returnErrorTimeout() {`
