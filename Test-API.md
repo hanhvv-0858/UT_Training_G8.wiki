@@ -5,7 +5,10 @@ Có 2 cách tiếp cận để test  networking:
 * Mock/Stub based testing techniques: Chúng ta  dựa vào việc tạo mock object or stub object thay thế call Http.
 
 Hạn chế chính của kĩ thuật Asynchronous testing là phục thuộc vào bên web.Khi dựa vào tài nguyên web có thể phát sinh vấn đề như không thể truy cập được trang web hoặc tốc độ đường truyền mạng kém dẫn đến test case bị fail.Cách test mất nhiều thời gian hơn và dễ khiến nhiều case test bị fail hơn.
+
 Kĩ thuật Mock/Stub không chịu các nhược điểm  của kĩ thuật Asynchronous testing. Kĩ thuật này cho phép bạn tạo client-side tương đương với server-side.Hạn chế chính của kĩ thuật này là nó không kết nối tới web thực tế.
+
+
 Test networking  cần tập trung các vấn đề sau: 
 * Request có gọi đến đúng url không?
 * Khi request thành công, kết quả json có convert  sang model tương ứng không?
@@ -33,6 +36,40 @@ Các bạn mở podfile và thêm đoạn code sau vào:
 `end`
 
 Sau đó run pod install.
+
+## 2. Chuẩn bị
+Các bạn mở file RepoServiceTest.swift trong project EGBase-MVVM-C.
+
+## 3. Cách sử dụng lib Mockingjay.
+2.1 Request một Url và Response trả về là một json từ local.
+**Test case**: test_SearchRepo_Keyword_isNil
+
+`func test_SearchRepo_Keyword_isNil() {`
+`//         Arrange`
+        `var count: Int?`
+        `let expectation = self.expectation(description: "searchRepo(with: keyword) with keyword empty")`
+        `let validateUrl =`
+        `"https://api.github.com/search/repositories?page=0&per_page=10&q=awesome%20ios"`
+        `let dummyData = try! loadStub(name: "Repos_10_items", extensionType: .json)`
+        `stub(uri(validateUrl), jsonData(dummyData))`
+        `// Act`
+        `let _ = RepoService.searchRepo(keyword: "awesome ios", itemPerPage: 10, page: 0) { (response) in`
+            `count = response.data?.repos?.count`
+            `print("data Count: \(count)")`
+            `expectation.fulfill()`
+        `}`
+        `self.waitForExpectations(timeout: 5.0, handler: nil)`
+        `// Assert`
+        `XCTAssertEqual(count, 10)`
+    `}`
+
+
+
+
+
+
+
+
 ## 2. Tách các test suite
 
 Mở file RootViewModelTests.swift và tại method seup(). Nếu chúng ta tiếp tục dùng 1 instance của class MockNetworkService thì việc dùng Mockingjay không có mấy tác dụng. Chúng ta khởi tạo NetworkManager với 1 instance RootViewModel class truyền vào.Các bạn sửa lại đoạn code như sau:
