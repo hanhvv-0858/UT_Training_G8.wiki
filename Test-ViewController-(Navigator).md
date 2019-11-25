@@ -152,7 +152,7 @@ loadStub():
 
 # Test Navigator
 
-Đối với mô hình MVVM dùng Navigator (tìm hiểu thêm tại [đây](https://github.com/tuan188/MGCleanArchitecture)). Trong mô hình này, việc test push Controller sẽ trở thành một phần trong testViewModel. Khi đó chúng ta sử dụng Mock để test navigator:
+Tương tự như Coordinator, Navigator cũng là một biến thể để quản lý việc điều hướng app (tìm hiểu thêm tại [đây](https://github.com/tuan188/MGCleanArchitecture)). Trong mô hình này, việc test push Controller sẽ trở thành một phần trong testViewModel. Khi đó chúng ta sử dụng Mock để test navigator:
 
     @testable import MyProject
 
