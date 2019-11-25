@@ -137,11 +137,11 @@ func test_SearchRepo_returnErrorTimeout() {
     }
 
 **Giải thích:**
-(1) Đầu tiên chúng ta sẽ tạo một instance NSError với mã lỗi -1001( lỗi timeout)
-(2) Mockingjay sử dụng func stub(everything, failure(error)) để chặn mọi request tới server và trả về một error
-(3) class RepoService sẽ gọi func searchRepo để request API như bình thường.
-(4) Mockingjay sẽ tạo một response với mã lỗi chúng ta đã định nghĩa ở (1)
-(5) So sánh statusCode  trả về từ response với statusCode mong muốn.
+* (1) Đầu tiên chúng ta sẽ tạo một instance NSError với mã lỗi -1001( lỗi timeout)
+* (2) Mockingjay sử dụng func stub(everything, failure(error)) để chặn mọi request tới server và trả về một error
+* (3) class RepoService sẽ gọi func searchRepo để request API như bình thường.
+* (4) Mockingjay sẽ tạo một response với mã lỗi chúng ta đã định nghĩa ở (1)
+* (5) So sánh statusCode  trả về từ response với statusCode mong muốn.
 
 ## 3.3 Định nghĩa response bằng Mockingjay.
 **Test case:** test_SearchRepo_returnNoData
