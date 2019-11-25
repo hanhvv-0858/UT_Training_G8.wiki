@@ -59,8 +59,15 @@ là API tìm kiếm tài khoản github với các parameter :
 Mở file EGBase-MVVM-CTests/SupportTest/XCTestCase+Ext.swift. File này chứa func loadSub(name, extensionType). Func này có ý nghĩa covert file json  EGBase-MVVM-CTests/SupportTest/Repos_10_items.json thành kiểu **Data**.
 
 ## 3. Cách sử dụng lib Mockingjay.
+Trong project EGBase-MVVM-C, các bạn mở file EGBase-MVVM-CTests/RepoServiceTest/RepoServiceTest.swift các bạn thêm đoạn khai báo biến validateUrl như sau: 
+
+```class RepoServiceTest: XCTestCase {```
+    let validateUrl =
+    "https://api.github.com/search/repositories?page=0&per_page=10&q=awesome%20ios"
+```}```
+
 ### 3.1 Request một Url và Response trả về là một json từ local.
-**Test case**: test_SearchRepo_getDataSuccess
+Thêm đoạn code sau vào class RepoServiceTest :
 
 ```func test_SearchRepo_getDataSuccess() {```
 //         Arrange
@@ -68,21 +75,21 @@ Mở file EGBase-MVVM-CTests/SupportTest/XCTestCase+Ext.swift. File này chứa 
         var searchResponse: SearchRepoResponse?
         let expectation = self.expectation(description: "get Data Success")
         
-        let dummyData = try! loadStub(name: "Repos_10_items", extensionType: .json) // 1
+        let dummyData = try! loadStub(name: "Repos_10_items", extensionType: .json) // (1)
         
-        stub(uri(validateUrl), jsonData(dummyData)) // 2
+        stub(uri(validateUrl), jsonData(dummyData)) // (2)
         
         // Act
         
-        // class RepoService dùng searchRepo gọi API https://api.github.com/search/repositories.  3
+        // class RepoService dùng searchRepo gọi API https://api.github.com/search/repositories.  (3)
         let _ = RepoService.searchRepo(keyword: "awesome ios", itemPerPage: 10, page: 0) { (response) in
             
-            searchResponse = response //  4
+            searchResponse = response //  (4)
             expectation.fulfill()
         }
         self.waitForExpectations(timeout: 5.0, handler: nil)
         
-        // Assert. 5
+        // Assert. (5)
         XCTAssertNotNil(searchResponse?.data?.repos)
         XCTAssertTrue(searchResponse?.data?.repos?.count == 10)
         XCTAssertTrue(searchResponse?.data?.repos?.first?.id == 21700699)
@@ -90,40 +97,44 @@ Mở file EGBase-MVVM-CTests/SupportTest/XCTestCase+Ext.swift. File này chứa 
    ``` }```
 
 **Giải thích:**
-
-Với test case trên chúng ta đang fake data trả về bằng cách sử dụng đoạn code : stub(uri(validateUrl), jsonData(dummyData)).
-
-Func stub() function.Nó bao gồm 2 tham số:
-
-* Tham số đầu là 1 matcher. (Một matcher định nghĩa một request có thể mock).Value thường url cụ thể như trên hoặc là **everything** để mock mọi request mà ứng dụng thực hiện.
-* Tham số thứ 2 là một builder. (Data lấy từ json).Một builder sẽ xây dựng các câu trả lời cho các yêu cầu phù hợp. Các bạn hiểu câu trên như thế này: Nếu một request API thiếu parameter thì sẽ trả về mã lỗi được server quy định , Nếu request đầy đủ parameter thì sẽ get được data thành công.
+Test case trên  test trường hợp data trả về sucesss.
+(1): Thực hiện get data từ file Repos_10_items.json và convert sang kiểu **Data.**
+(2): Mockingjay sử dụng func stub(uri(validateUrl), jsonData(dummyData)) để chặn mọi request tới server và trả về data được get từ file json.
+(3): class RepoService sẽ gọi func searchRepo để request API như bình thường.
+(4): Mockingjay sẽ tạo một response với data được lấy từ file Repos_10_items.json
+(5): So sánh data trả về từ response với data mong muốn.
 
 
 ## 2.2 Request một Url và Response trả về là một Error
 **Test case:** test_SearchRepo_returnErrorTimeout
 
-`func test_SearchRepo_returnErrorTimeout() {`
-
-        `//         Arrange`
+func test_SearchRepo_returnErrorTimeout() {
+        //         Arrange
         var apiStatus: APIStatus?
         
         let expectation = self.expectation(description: "Error Timeout")
-
-        //         Create Error Time out        
+        
+        //         Create Error Time out. (1)
         let error = NSError(domain: "Lỗi Time out", code:  -1001, userInfo: nil)
-        //         Define Stub
+        
+        //         Define Stub  (2)
         stub(everything, failure(error))
        
+        
         // Act
+        
+        // (3)
         let _ = RepoService.searchRepo(keyword: "awesome ios", itemPerPage: 10, page: 0) { (response) in
             
             apiStatus = response.status
             expectation.fulfill()
         }
         self.waitForExpectations(timeout: 5.0, handler: nil)
+        
         // Assert
-        XCTAssertEqual(apiStatus?.statusCode, HttpStatusCode.timeOut)
-   `}`
+    
+        XCTAssertEqual(apiStatus?.statusCode, HttpStatusCode.timeOut)  // (4)
+    }
 
 **Giải thích:**
 Test case trên test trường hợp  không có phản hồi từ server và httpresponse trả về lỗi timeout.
