@@ -58,30 +58,36 @@ là API tìm kiếm tài khoản github với các parameter :
 
 Mở file EGBase-MVVM-CTests/SupportTest/XCTestCase+Ext.swift. File này chứa func loadSub(name, extensionType). Func này có ý nghĩa covert file json  EGBase-MVVM-CTests/SupportTest/Repos_10_items.json thành kiểu **Data**.
 
-## 2. Cách sử dụng lib Mockingjay.
-### 2.1 Request một Url và Response trả về là một json từ local.
-**Test case**: test_SearchRepo_Keyword_isNotNil
+## 3. Cách sử dụng lib Mockingjay.
+### 3.1 Request một Url và Response trả về là một json từ local.
+**Test case**: test_SearchRepo_getDataSuccess
 
-`func test_SearchRepo_Keyword_isNotNil() {`
-
+```func test_SearchRepo_getDataSuccess() {```
 //         Arrange
-
-        var count: Int?
-
-        let expectation = self.expectation(description: "searchRepo(with: keyword) with keyword not empty")
-        let validateUrl =
-        "https://api.github.com/search/repositories?page=0&per_page=10&q=awesome%20ios"
-        let dummyData = try! loadStub(name: "Repos_10_items", extensionType: .json)
-        stub(uri(validateUrl), jsonData(dummyData))
+        
+        var searchResponse: SearchRepoResponse?
+        let expectation = self.expectation(description: "get Data Success")
+        
+        let dummyData = try! loadStub(name: "Repos_10_items", extensionType: .json) // 1
+        
+        stub(uri(validateUrl), jsonData(dummyData)) // 2
+        
         // Act
+        
+        // class RepoService dùng searchRepo gọi API https://api.github.com/search/repositories.  3
         let _ = RepoService.searchRepo(keyword: "awesome ios", itemPerPage: 10, page: 0) { (response) in
-            count = response.data?.repos?.count
+            
+            searchResponse = response //  4
             expectation.fulfill()
         }
         self.waitForExpectations(timeout: 5.0, handler: nil)
-        // Assert
-        XCTAssertEqual(count, 10)
-`}`
+        
+        // Assert. 5
+        XCTAssertNotNil(searchResponse?.data?.repos)
+        XCTAssertTrue(searchResponse?.data?.repos?.count == 10)
+        XCTAssertTrue(searchResponse?.data?.repos?.first?.id == 21700699)
+        XCTAssertTrue(searchResponse?.data?.repos?.first?.fullname == "vsouza/awesome-ios")
+   ``` }```
 
 **Giải thích:**
 
