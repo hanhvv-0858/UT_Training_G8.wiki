@@ -6,7 +6,7 @@ Có 2 cách tiếp cận để test  networking:
 
 Hạn chế chính của kĩ thuật Asynchronous testing là phục thuộc vào bên web. Khi dựa vào tài nguyên web có thể phát sinh vấn đề như không thể truy cập được trang web hoặc tốc độ đường truyền mạng kém dẫn đến test case bị fail.Cách test mất nhiều thời gian hơn và dễ khiến nhiều case test bị fail hơn.
 
-Kĩ thuật Mock/Stub không chịu các nhược điểm  của kĩ thuật Asynchronous testing. Kĩ thuật này cho phép bạn tạo client-side tương đương với server-side.Hạn chế chính của kĩ thuật này là nó không kết nối tới web thực tế.
+Kĩ thuật Mock/Stub không chịu các nhược điểm  của kĩ thuật Asynchronous testing. Kĩ thuật này cho phép bạn tạo client-side tương đương với server-side.Hạn chế chính của kĩ thuật này là nó không kết nối tới server thực tế.
 
 
 Test networking  cần tập trung các vấn đề sau: 
@@ -44,6 +44,19 @@ end
 ```
 
 Sau đó run pod install.
+
+## 2. Bước chuẩn bị
+- Các bạn mở project EGBase-MVVM-C.
+
+Mở file EGBase-MVVM-CTests/SupportTest/Repos_10_items.json. File này lưu data json do chúng ta tự fake. Cấu trúc json sẽ giống với data từ API : https://api.github.com/search/repositories?page=0&per_page=10&q=awesome%20ios.
+
+**Note:**: https://api.github.com/search/repositories?page=0&per_page=10&q=awesome%20ios
+là API tìm kiếm tài khoản github với các parameter : 
+* **per_page**: số lượng item
+* **page**: thứ tự trang lấy dữ liệu 
+* **q**: từ khoá tìm kiếm
+
+Mở file EGBase-MVVM-CTests/SupportTest/XCTestCase+Ext.swift. File này chứa func loadSub(name, extensionType). Func này có ý nghĩa covert file json  EGBase-MVVM-CTests/SupportTest/Repos_10_items.json thành kiểu **Data**.
 
 ## 2. Cách sử dụng lib Mockingjay.
 ### 2.1 Request một Url và Response trả về là một json từ local.
