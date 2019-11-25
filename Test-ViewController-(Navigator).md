@@ -92,7 +92,7 @@ Tạo một StubSearchCoordinator:
         }
     }
 
-### giải thích:
+### Giải thích:
 
  Stub này có thêm một hàm là getCurrentUser(), chúng ta sẽ gọi đến khi viết function test.
 
