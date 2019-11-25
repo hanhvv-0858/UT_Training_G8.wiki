@@ -98,11 +98,11 @@ Thêm đoạn code sau vào class RepoServiceTest :
 
 **Giải thích:**
 Test case trên  test trường hợp data trả về sucesss.
-(1): Thực hiện get data từ file Repos_10_items.json và convert sang kiểu **Data.**
-(2): Mockingjay sử dụng func stub(uri(validateUrl), jsonData(dummyData)) để chặn mọi request tới server và trả về data được get từ file json.
-(3): class RepoService sẽ gọi func searchRepo để request API như bình thường.
-(4): Mockingjay sẽ tạo một response với data được lấy từ file Repos_10_items.json
-(5): So sánh data trả về từ response với data mong muốn.
+* (1): Thực hiện get data từ file Repos_10_items.json và convert sang kiểu **Data.**
+* (2): Mockingjay sử dụng func stub(uri(validateUrl), jsonData(dummyData)) để chặn request tới **validateUrl** và trả về data được get từ file json.
+* (3): class RepoService sẽ gọi func searchRepo để request API như bình thường.
+* (4): Mockingjay sẽ tạo một response với data được lấy từ file Repos_10_items.json
+* (5): So sánh data trả về từ response với data mong muốn.
 
 
 ## 2.2 Request một Url và Response trả về là một Error
@@ -126,19 +126,23 @@ func test_SearchRepo_returnErrorTimeout() {
         // (3)
         let _ = RepoService.searchRepo(keyword: "awesome ios", itemPerPage: 10, page: 0) { (response) in
             
-            apiStatus = response.status
+            apiStatus = response.status  // (4)
             expectation.fulfill()
         }
         self.waitForExpectations(timeout: 5.0, handler: nil)
         
         // Assert
     
-        XCTAssertEqual(apiStatus?.statusCode, HttpStatusCode.timeOut)  // (4)
+        XCTAssertEqual(apiStatus?.statusCode, HttpStatusCode.timeOut)  // (5)
     }
 
 **Giải thích:**
-Test case trên test trường hợp  không có phản hồi từ server và httpresponse trả về lỗi timeout.
-Đầu tiên chúng ta sẽ tạo một instance NSError với mã lỗi -1001( lỗi timeout) và định nghĩa response trả về bị fail.
+(1) Đầu tiên chúng ta sẽ tạo một instance NSError với mã lỗi -1001( lỗi timeout)
+(2) Mockingjay sử dụng func stub(everything, failure(error)) để chặn mọi request tới server và trả về một error
+(3) class RepoService sẽ gọi func searchRepo để request API như bình thường.
+(4) Mockingjay sẽ tạo một response với mã lỗi chúng ta đã định nghĩa ở (1)
+(5) So sánh statusCode  trả về từ response với statusCode mong muốn.
+
 ## 2.3 Định nghĩ response bằng Mockingjay.
 **Test case:** test_SearchRepo_returnNoData
 
