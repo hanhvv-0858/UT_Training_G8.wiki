@@ -143,7 +143,7 @@ func test_SearchRepo_returnErrorTimeout() {
 (4) Mockingjay sẽ tạo một response với mã lỗi chúng ta đã định nghĩa ở (1)
 (5) So sánh statusCode  trả về từ response với statusCode mong muốn.
 
-## 2.3 Định nghĩ response bằng Mockingjay.
+## 2.3 Định nghĩa response bằng Mockingjay.
 **Test case:** test_SearchRepo_returnNoData
 
 `func test_SearchRepo_returnNoData() {`
@@ -152,7 +152,7 @@ func test_SearchRepo_returnErrorTimeout() {
         let expectation = self.expectation(description: "No Reponse Data")
         var repos: [Repo]?
         
-        // Define Stub
+        // Define Stub (1)
         stub(everything) { (request) -> (Response) in
             // Create HTTP URL Response
             let response = HTTPURLResponse(url: request.url!, statusCode: 200, httpVersion: nil, headerFields: nil)!
@@ -172,7 +172,7 @@ func test_SearchRepo_returnErrorTimeout() {
         XCTAssertEqual(repos, nil)
     }
 **Giải thích:** 
-Test case trên test trường hợp có data từ server trả về nhưng data trả về là rỗng.
-Tại func stub() với closure là một request ở tham số thứ 2 và trả về 1 response do chúng ta tự định nghĩa với statusCode = 200 nhưng ko có data trả về.
+Test case trên test trường hợp có data từ server trả về nhưng data trả về là nil. 
+(1) Tại func stub() với closure là một request ở tham số thứ 2 và trả về 1 response do chúng ta tự định nghĩa với statusCode = 200 nhưng ko có data trả về.
 
 
