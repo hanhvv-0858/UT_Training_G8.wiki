@@ -18,7 +18,7 @@ Giải thích: Function trên đang test xem: Nếu bấm vào button trong view
 
 # Test Navigation Item
 
-Test NavigationBar:
+Test NavigationBar
     
     func testSUT_HidesBackBarButton() {
         
