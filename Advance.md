@@ -4,4 +4,4 @@
 4. Test Model (Cường 25/11 9:00 AM)
 5. Test API (Dủng 21/11)
 6. Test ViewModel (Trịnh 22/11)
-7. Test ViewController (navigator - Trịnh 23/11) 
+7. Test ViewController (navigator - Trịnh 25/11) 
