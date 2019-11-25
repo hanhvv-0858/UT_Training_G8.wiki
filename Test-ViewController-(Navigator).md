@@ -67,10 +67,92 @@ Test ActionMethod of Navigationbar ButtonItem
         }
     }
 
+# Test Coordinator
+
+Trong mô hình MVVM, việc push hay present ViewController sẽ không đứng từ ViewController nữa, mà sẽ do một bộ phận khác đảm nhiệm. Ví dụ như Coordinator trong MVVM-C. Để test Coordinator, chúng ta làm như sau:
+
+Ví dụ, ta test SearchCoordinator trong Repo:
+
+Tạo một StubSearchCoordinator:
+
+    import UIKit
+    import XCoordinator
+    @testable import EGBase_MVVM_C
+
+    class StubSearchCoordinator: SearchCoordinator {
+        private var currentRoute: SearchRoute?
+    
+        override func prepareTransition(for route: SearchRoute) -> NavigationTransition {
+            currentRoute = route
+            return super.prepareTransition(for: route)
+        }
+    
+        func getCurrentRoute() -> SearchRoute? {
+            return currentRoute
+        }
+    }
+
+### giải thích:
+
+ Stub này có thêm một hàm là getCurrentUser(), chúng ta sẽ gọi đến khi viết function test.
+
+ Function prepareTransition() override lại từ lớp cha.
+
+Tại class SearchViewModelTest, chúng ta cài đặt như sau:
+
+    class SearchRepoViewModelTest: XCTestCase {
+        var window: UIWindow!
+        var coordinator: StubSearchCoordinator!
+        var mockupSearchRepoViewController: MockupSearchRepoViewController!
+        var sut: SearchRepoViewModel!
+    
+        override func setUp() {
+            window = UIWindow()
+            coordinator = StubSearchCoordinator.init()
+            coordinator.setRoot(for: window)
+            sut = SearchRepoViewModel(router: coordinator.anyRouter)
+        }
+
+Và cuối cùng là function Test:
+
+    func test_GoToRepoInfo() {
+            // Arrange // Given
+            let dummyData = try? loadStub(name: "Repos_10_items", extensionType: .json)
+            sut.repos.value = RepoList.fromDatas(jsonObject: dummyData)!
+            let index = IndexPath(row: 9, section: 0)
+            let lastRepo = sut.repos.value.last!
+        
+            // Act // When
+            sut.gotoRepoInfo(index: index)
+        
+            // Assert // Then
+            XCTAssertEqual(coordinator.getCurrentRoute(), .repoInfo(lastRepo))
+    }
+
+### Giải thích:
+
+// Arrange // Given: Quá trình nhận data, ở đây chúng ta sẽ dummy data từ file local
+
+loadStub():
+
+    extension XCTestCase {
+    
+        func loadStub(name: String, extensionType: ExtensionType) throws -> Data {
+            let bundle = Bundle(for: classForCoder)
+            let url = bundle.url(forResource: name, withExtension: extensionType.rawValue)
+            let data = try Data(contentsOf: url!)
+            return data
+        }
+    
+    }
+
+// Act // When: Mô tả hành động đi đến màn RepoInfo
+
+ // Assert // Then: Kết quả mong đợi, ở đây muốn hàm chạy success thì giá trị trả về của hàm coordinator.getCurrentRoute() phải bằng repoInfo.
 
 # Test Navigator
 
-Trong mô hình MVVM, việc push hay present ViewController sẽ không đứng từ ViewController nữa, mà sẽ do một bộ phận khác đảm nhiệm. Ví dụ như Navigator (tìm hiểu thêm tại [đây](https://github.com/tuan188/MGCleanArchitecture)). Trong mô hình này, việc test push Controller sẽ trở thành một phần trong testViewModel. Khi đó chúng ta sử dụng Mock để test navigator:
+Đối với mô hình MVVM dùng Navigator (tìm hiểu thêm tại [đây](https://github.com/tuan188/MGCleanArchitecture)). Trong mô hình này, việc test push Controller sẽ trở thành một phần trong testViewModel. Khi đó chúng ta sử dụng Mock để test navigator:
 
     @testable import MyProject
 
