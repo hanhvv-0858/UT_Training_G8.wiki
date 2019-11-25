@@ -1,7 +1,5 @@
 Để đảm bảo project có được độ phủ test toàn diện hơn thì việc viết test cho phần ViewController là không thể thiếu. Đây cũng là bước để đánh giá lại tính hợp lí của luồng áp, cũng như kiểm tra tính chính xác về mặt logic (UI) trước khi chúng ta chuyển giao cho bộ phận test. 
 
-Test ViewController bao gồm:
-
 # Test PushViewController
 Test PushViewController có nghĩa là test hành động xảy ra khi chúng ta bấm vào button, hoặc chạm để chuyển qua màn hình khác . Để hiểu rõ hơn thì chúng ta cùng xem ví dụ:
 
