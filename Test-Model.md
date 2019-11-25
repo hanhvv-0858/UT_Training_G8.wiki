@@ -1,5 +1,5 @@
 # Test Model
-Bạn là 1 nhà phát triển có lẽ bạn cũng biết qua hoặc đã từng sử dụng MVC, MVVM,.. Chúng đều có một thành phần là Model. Model chịu trách nhiệm lưu trữ dữ liệu, tương tác hai chiều (Read & Update) trực tiếp với ViewModel (MVVM), Controller(MVC). Vậy làm sao để đảm đảm bảo được một Model là đúng chúng ta sẽ cùng bắt đầu tìm hiểu né.
+Bạn là 1 nhà phát triển có lẽ bạn cũng biết qua hoặc đã từng sử dụng MVC, MVVM,.. Chúng đều có một thành phần là Model. Model chịu trách nhiệm lưu trữ dữ liệu, tương tác hai chiều (Read & Update) trực tiếp với ViewModel (MVVM), Controller(MVC). Vậy làm sao để đảm đảm bảo được một Model là đúng chúng ta sẽ cùng bắt đầu tìm hiểu nhé.
 
 ## Sử dụng XCTAssert để Test Models
 XCTAssert là một trong những nhóm quen thuộc để tạo xác nhận cho Unit Test từ framework XCTest và chỉ có trong Unit Test Targets. Nếu một XCTAssert thất bại nó sẽ ghi lại và báo cáo lỗi. Nhìn chung XCTAssert giúp chúng ta khẳng định tính đúng đắn của biểu thức. 
@@ -78,7 +78,7 @@ private let invalidLastName = "h"
 private let invalidEmailAddress = "abcfinancial.com" 
 private let emptyString = ""
 ```
-Các biến này đại diện cho một tập các tên, họ, điạ chỉ email hợp lệ và không hợp lệ sẽ sử dụng trong các trường hợp để thực hiện Test case cho lớp này. 
+Các biến này đại diện cho một tập các tên, họ, email hợp lệ và không hợp lệ sẽ sử dụng trong các trường hợp để thực hiện Test case cho lớp này. 
 Tiếp đến chúng ta cần thực hiện khởi tạo lớp AccountOwner
 
 Chúng ta cần thêm một vài test case nữa để đảm bảo tính đúng cho class AccountOwner:
@@ -150,7 +150,7 @@ extension FirstNameValidatorTests {
 }
 
 ```
-Test case giả định lớp FirstNameValidator có method là validate() trả về true hoặc false tương tứng. Nhưng chúng ta vẫn chưa có Class FirstNameValidator nào cả. Tiếp đến chúng ta cần phải tạo
+Test case giả định lớp FirstNameValidator có method là validate() trả về true hoặc false tương ứng. Nhưng chúng ta vẫn chưa có Class FirstNameValidator nào cả. Tiếp đến chúng ta cần phải tạo
 ```
 import Foundation
 class FirstNameValidator: NSObject {
@@ -165,9 +165,11 @@ Vậy là chúng ta đã tạo lớp Model bằng các kỹ thuật Test-Driven.
 Điểm mấu chốt của phương pháp này là trước tiên bạn tạo một tập hợp các trường hợp thử nghiệm, sau đó xây dựng lớp model tương ứng để đảm bảo các test case . Bạn cũng đã học cách tạo các đối tượng Validator nội dung của các đối tượng lớp mô hình. Với phương pháp này ngoài ra bạn còn có thể giả định Lớp Validator bằng phương pháp Mock.
 
 ## Testing Core Data
-Các đối tượng được xây dựng mà đa phần chúng ta xử dụng đều là các lớp con NSObject. Tuy nhiên có một số ứng dụng đang sử dụng các framwork lưu trữ đối tượng như Core Data. Để test lớp Model có lẽ là một trong những rào cản lớn nhất phải đối mặt khi lớp Model sử dụng Core Data.
+Các đối tượng được xây dựng mà đa phần chúng ta sử dụng đều là các lớp con NSObject. Tuy nhiên có một số ứng dụng đang sử dụng các framework lưu trữ đối tượng như Core Data. Để test lớp Model có lẽ là một trong những rào cản lớn nhất phải đối mặt khi lớp Model sử dụng Core Data.
+
 Nếu bạn chưa hiểu rõ thì có thể tưởng tượng giả định rằng một test case ghi một số dữ liệu vào database và một test case khác đọc một số dữ liệu. Việc thực hiện như vậy sẽ tạo ra mối liên kết giữa các thử nghiệm, thứ tự thực hiện của các test case trở nên quan trọng và các test case không còn độc lập với nhau. Tồi tệ hơn nữa là khi loại hành vi này vô tình xảy ra mà chúng ta không biết được.
-Vậy giải pháp ở đây là gì, Core Data có một tính năng thường bị chúng ta bỏ qua đó là: "lưu trữ trong bộ nhớ tạm" trên RAM.Việc lưu trữ trong bộ nhớ tạm dữ liệu có thể bị xoá bỏ và được tạo lại ở trạng thái ban đầu mà không làm tiêu tốn performance.
+
+Vậy giải pháp ở đây là gì, Core Data có một tính năng thường bị chúng ta bỏ qua đó là: "lưu trữ trong bộ nhớ tạm" trên RAM. Việc lưu trữ trong bộ nhớ tạm dữ liệu có thể bị xoá bỏ và được tạo lại ở trạng thái ban đầu mà không làm tiêu tốn performance.
 Đoạn mã sau đây cho thấy cách bạn có thể tạo managed object context sử dụng lưu trữ trong bộ nhớ tạm:
 ```
 func inMemoryManagedObjectContext() -> NSManagedObjectContext? {
