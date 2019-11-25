@@ -105,7 +105,7 @@ Test case trên  test trường hợp data trả về sucesss.
 * (5): So sánh data trả về từ response với data mong muốn.
 
 
-## 2.2 Request một Url và Response trả về là một Error
+## 3.2 Request một Url và Response trả về là một Error
 **Test case:** test_SearchRepo_returnErrorTimeout
 
 func test_SearchRepo_returnErrorTimeout() {
@@ -143,7 +143,7 @@ func test_SearchRepo_returnErrorTimeout() {
 (4) Mockingjay sẽ tạo một response với mã lỗi chúng ta đã định nghĩa ở (1)
 (5) So sánh statusCode  trả về từ response với statusCode mong muốn.
 
-## 2.3 Định nghĩa response bằng Mockingjay.
+## 3.3 Định nghĩa response bằng Mockingjay.
 **Test case:** test_SearchRepo_returnNoData
 
 `func test_SearchRepo_returnNoData() {`
